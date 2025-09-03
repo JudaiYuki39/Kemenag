@@ -1,0 +1,49 @@
+{
+  "nama_barang": "Kertas",
+  "category_id": 2,
+  "quantity": 100
+}
+
+{
+  "nama_barang": "Ballpoin",
+  "category_id": 1,
+  "quantity": 100
+}
+
+{
+  "nama_barang": "Pensil",
+  "category_id": 1,
+  "quantity": 10
+}
+[
+  {
+    "nama_barang": "Kertas",
+    "category_id": 2,
+    "quantity": 100
+  },
+  {
+    "nama_barang": "Ballpoin",
+    "category_id": 1,
+    "quantity": 100
+  },
+  {
+    "nama_barang": "Pensil",
+    "category_id": 1,
+    "quantity": 10
+  }
+]
+
+{
+  "user_id": 1,
+  "barang_id": 2,
+  "jumlah": 3
+}
+
+
+
+ username, jabatan, riwayat pengajuan
+
+// pakai nip pengganti email 
+// admin bisa add user dan admin
+ connect BE FE
+ excel piton
