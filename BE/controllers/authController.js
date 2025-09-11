@@ -2,9 +2,9 @@ const db = require("../db");
 const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 
+// ================= REGISTER =================
 exports.register = async (req, res) => {
   const { username, NIP, password } = req.body;
-  // kalau req.file undefined → pakai "default.png"
   const foto = req.file?.filename || "default.png";
 
   if (!username || !NIP || !password) {
@@ -21,7 +21,6 @@ exports.register = async (req, res) => {
     try {
       const hashedPassword = await bcrypt.hash(password, 10);
 
-      // 1. Insert ke users tanpa foto_id dulu
       db.query(
         "INSERT INTO users (username, NIP, password) VALUES (?, ?, ?)",
         [username, NIP, hashedPassword],
@@ -30,7 +29,6 @@ exports.register = async (req, res) => {
 
           const userId = userResult.insertId;
 
-          // 2. Insert ke profile (simpan foto / default.png)
           db.query("INSERT INTO profile (foto) VALUES (?)", [foto], function (err, profileResult) {
             if (err) {
               return res.status(500).json({ error: "Gagal simpan foto: " + err.message });
@@ -38,7 +36,6 @@ exports.register = async (req, res) => {
 
             const fotoId = profileResult.insertId;
 
-            // 3. Update users.foto_id dengan id_profile
             db.query(
               "UPDATE users SET foto_id = ? WHERE user_id = ?",
               [fotoId, userId],
@@ -66,46 +63,72 @@ exports.register = async (req, res) => {
   });
 };
 
-
+// ================= LOGIN =================
 exports.login = (req, res) => {
-  const { NIP, password } = req.body;
+  const { NIP, username, password } = req.body;
 
-  db.query(
-    "SELECT * FROM users WHERE NIP = ?",
-    [NIP],
-    async (err, results) => {
-      if (err) return res.status(500).json({ error: err.message });
+  if ((!NIP && !username) || !password) {
+    return res.status(400).json({ error: "Harap isi NIP/Username dan Password" });
+  }
 
-      if (results.length === 0) {
-        return res.status(404).json({ error: "User tidak ditemukan" });
-      }
+  const query = NIP
+    ? "SELECT * FROM users WHERE NIP = ?"
+    : "SELECT * FROM users WHERE username = ?";
+  const value = NIP ? NIP : username;
 
-      const user = results[0];
+  db.query(query, [value], async (err, results) => {
+    if (err) return res.status(500).json({ error: err.message });
 
-      try {
-        const isMatch = await bcrypt.compare(password, user.password);
-
-        if (!isMatch) {
-          return res.status(401).json({ error: "Password salah" });
-        }
-
-        const token = jwt.sign({ id: user.user_id }, process.env.JWT_SECRET, {
-          expiresIn: "1d",
-        });
-
-        res.json({
-          message: "Login berhasil",
-          token,
-          user: {
-            id: user.user_id,
-            username: user.username,
-            NIP: user.NIP,
-            level: user.level,
-          },
-        });
-      } catch (e) {
-        return res.status(500).json({ error: "Login gagal" });
-      }
+    if (results.length === 0) {
+      return res.status(404).json({ error: "User tidak ditemukan" });
     }
-  );
+
+    const user = results[0];
+
+    try {
+      const isMatch = await bcrypt.compare(password, user.password);
+
+      if (!isMatch) {
+        return res.status(401).json({ error: "Password salah" });
+      }
+
+      // 🔑 Buat token JWT
+     const token = jwt.sign(
+  { user_id: user.user_id, level: user.level },
+  process.env.JWT_SECRET,
+  { expiresIn: "1d" }
+);
+
+
+      // ✅ Set cookie (HttpOnly supaya tidak bisa diakses dari JS)
+      res.cookie("token", token, {
+        httpOnly: true,
+        secure: false,       // pakai true hanya kalau sudah https
+        sameSite: "Lax",     // dev mode (http://localhost / 127.0.0.1)
+        maxAge: 24 * 60 * 60 * 1000, // 1 hari
+      });
+
+      return res.json({
+        message: "Login berhasil",
+        user: {
+          id: user.user_id,
+          username: user.username,
+          NIP: user.NIP,
+          level: user.level,
+        },
+      });
+    } catch (e) {
+      return res.status(500).json({ error: "Login gagal" });
+    }
+  });
+};
+
+// ================= LOGOUT =================
+exports.logout = (req, res) => {
+  res.clearCookie("token", {
+    httpOnly: true,
+    secure: false,
+    sameSite: "Lax",
+  });
+  res.json({ message: "Logout berhasil" });
 };

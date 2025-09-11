@@ -1,71 +1,254 @@
 <!DOCTYPE html>
 <html lang="id">
+
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Dashboard Karyawan - SIPEKAT</title>
-  <link rel="stylesheet" href="css/style.css" />
-  <script src="js/script.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Karyawan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5f5f5;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      width: 250px;
+      background-color: #E6F4EA;
+      height: 100vh;
+      padding: 1rem;
+      position: fixed;
+      top: 0;
+      left: 0;
+      z-index: 1030;
+      transition: transform 0.3s ease;
+      box-shadow: 6px 0 15px rgba(0, 0, 0, 0.3);
+    }
+
+    .sidebar .logo {
+      width: 60px;
+      margin: 0 auto 1rem;
+      display: block;
+    }
+
+    .sidebar .profile-pic {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      margin: 0 auto 1rem;
+      display: block;
+    }
+
+    .sidebar .nav-link {
+      color: #1f3d1b;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-logout {
+      background-color: #1f3d1b;
+      color: white;
+      width: 100%;
+      border-radius: 8px;
+    }
+
+    /* Content */
+    .main-content {
+      margin-left: 250px;
+      padding: 2rem;
+      transition: margin-left 0.3s ease;
+    }
+
+    .main-full {
+      margin-left: 0 !important;
+    }
+
+    /* Hamburger */
+    .hamburger {
+      font-size: 24px;
+      cursor: pointer;
+      display: none;
+    }
+
+    /* Leaderboard */
+    .leaderboard {
+      background-color: white;
+      border-radius: 10px;
+      padding: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    .leaderboard .item {
+      background-color: #f9f9f9;
+      padding: 0.8rem;
+      border-radius: 8px;
+      margin-bottom: 0.5rem;
+    }
+
+    .circle-img {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background-color: #ccc;
+      display: inline-block;
+      margin-right: 10px;
+    }
+
+    /* Responsive */
+    @media (max-width: 991px) {
+      .sidebar {
+        transform: translateX(-100%);
+      }
+
+      .sidebar.show {
+        transform: translateX(0);
+      }
+
+      .main-content {
+        margin-left: 0 !important;
+      }
+
+      .hamburger {
+        display: block;
+      }
+    }
+  </style>
 </head>
+
 <body>
-  <!-- Tombol Toggle Sidebar -->
-  <button class="toggle-btn" onclick="toggleSidebar()">☰</button>
 
   <!-- Sidebar -->
-  <div id="sidebar-container">
-    <!-- akan include sidebar.html -->
-  </div>
-
-  <!-- Konten Utama -->
-  <div class="main-content">
-    <!-- Topbar -->
-    <div id="topbar-container">
-      <!-- akan include topbar.html -->
+  <div id="sidebar" class="sidebar">
+    <!-- Tombol Close (muncul di HP) -->
+    <div class="d-lg-none text-end mb-2">
+      <button onclick="toggleSidebar()" class="btn-close" aria-label="Close"></button>
     </div>
 
-    <!-- Isi Dashboard -->
-    <div class="dashboard-container">
-      <!-- Salam dan ilustrasi -->
-      <div class="greeting-card">
-        <div>
-          <p class="tanggal">Senin, 4 Juli 2024</p>
-          <h2>Selamat Malam, Sultan!</h2>
-        </div>
-        <img src="assets/ilustrasi-sambutan.png" alt="Ilustrasi" />
-      </div>
+    <img src="assets/kemenag-kotamalang.png" alt="Logo" class="logo" />
+    <img src="assets/foto-karyawan.jpg" alt="Foto" class="profile-pic my-3" />
+    <ul class="nav flex-column">
+      <li class="nav-item">
+        <a class="nav-link d-flex align-items-center gap-2" href="profile-karyawan.html">
+          <img src="assets/user.svg" alt="Profil" width="20" height="20" />
+          Profil <span class="ms-auto">›</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex align-items-center gap-2" href="pengajuan.html">
+          <img src="assets/book-plus.svg" alt="Pengajuan" width="20" height="20" />
+          Pengajuan <span class="ms-auto">›</span>
+        </a>
+      </li>
+      <li class="nav-item">
+        <a class="nav-link d-flex align-items-center gap-2" href="riwayat.html">
+          <img src="assets/history.svg" alt="Riwayat" width="20" height="20" />
+          Riwayat <span class="ms-auto">›</span>
+        </a>
+      </li>
 
-      <!-- Present Percentage -->
-      <div class="present-box">
-        <div class="present-item">On Duty<br><strong>0</strong></div>
-        <div class="present-item">On Duty<br><strong>0</strong></div>
-        <div class="present-item">On Duty<br><strong>0</strong></div>
-        <div class="present-item">On Duty<br><strong>0</strong></div>
-      </div>
-
-      <!-- Kalender -->
-      <div class="calendar-container">
-        <input type="date" class="calendar-input" />
-      </div>
-
-      <!-- Leaderboard -->
-      <div class="leaderboard">
-        <h3>Leaderboard</h3>
-        <p>10 Teratas Peminjam ATK Kantor</p>
-        <div class="leaderboard-tabs">
-          <button class="active">Hari</button>
-          <button>Mingguan</button>
-          <button>Bulanan</button>
-        </div>
-        <ul class="leaderboard-list">
-          <li><span class="avatar"></span> Sultan Muhammad Prakoso <strong>4 Barang</strong></li>
-          <li><span class="avatar"></span> Sultan Muhammad Prakoso <strong>3 Barang</strong></li>
-          <li><span class="avatar"></span> Sultan Muhammad Prakoso <strong>1 Barang</strong></li>
-        </ul>
-      </div>
-    </div>
+    </ul>
+   <button class="btn btn-logout mt-3" onclick="handleLogout()">Keluar</button>
   </div>
-  
+
+  <!-- Main Content -->
+  <div id="mainContent" class="main-content">
+    <!-- Hamburger icon -->
+    <div class="mb-3">
+      <span class="hamburger" onclick="toggleSidebar()">☰</span>
+    </div>
+
+
+    <!-- Greeting Card with Date + Photo -->
+<div class="d-flex justify-content-between align-items-center bg-light p-3 rounded mb-4 shadow-sm">
+  <div>
+    <p class="mb-0 fw-bold" id="tanggalHariIni"></p>
+    <h5 id="greetingText">Selamat Datang, Loading...</h5>
+  </div>
+  <img  style="" />
+</div>
+
+    <div class="d-grid mb-4">
+      <a href="pengajuan.html" class="btn btn-success btn-lg">+ Buat Pengajuan</a>
+    </div>
+
+
+<script>
+  // Toggle sidebar
+  function toggleSidebar() {
+    const sidebar = document.getElementById("sidebar");
+    const main = document.getElementById("mainContent");
+    sidebar.classList.toggle("show");
+    main.classList.toggle("main-full");
+  }
+
+  // Get current user info and update greeting
+  async function loadUserInfo() {
+    try {
+      const res = await fetch('http://127.0.0.1:5000/api/user/profile', {
+        credentials: 'include'
+      });
+      
+      if (res.ok) {
+        const user = await res.json();
+        const userName = user.nama || user.username || 'Karyawan';
+        document.getElementById('greetingText').textContent = `Selamat Datang, ${userName}!`;
+      } else {
+        document.getElementById('greetingText').textContent = 'Selamat Datang, Karyawan!';
+      }
+    } catch (error) {
+      console.error('Error loading user info:', error);
+      document.getElementById('greetingText').textContent = 'Selamat Datang, Karyawan!';
+    }
+  }
+
+  // Handle logout with cookie/token cleanup
+  async function handleLogout() {
+    if (!confirm('Yakin ingin keluar?')) {
+      return;
+    }
+
+    try {
+      // Call backend logout endpoint to clear server-side session
+      await fetch('http://127.0.0.1:5000/api/auth/logout', {
+        method: 'POST',
+        credentials: 'include'
+      });
+    } catch (error) {
+      console.log('Logout endpoint not available, proceeding with client-side cleanup');
+    }
+
+    // Clear all cookies
+    document.cookie.split(";").forEach(function(c) { 
+      document.cookie = c.replace(/^ +/, "").replace(/=.*/, "=;expires=" + new Date().toUTCString() + ";path=/"); 
+    });
+
+    // Clear localStorage and sessionStorage
+    localStorage.clear();
+    sessionStorage.clear();
+
+    // Redirect to login page
+    window.location.href = 'login.html';
+  }
+
+  // Initialize page
+  function initializePage() {
+    // Set tanggal otomatis
+    const today = new Date();
+    const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+    document.getElementById("tanggalHariIni").textContent = today.toLocaleDateString('id-ID', options);
     
-      <script src="js/script.js"></script>
+    // Load user info
+    loadUserInfo();
+  }
+
+  // Run when page loads
+  document.addEventListener('DOMContentLoaded', initializePage);
+</script>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
+
 </html>

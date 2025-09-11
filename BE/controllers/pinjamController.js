@@ -1,4 +1,5 @@
 const db = require("../db");
+
 // Ambil semua pengajuan
 exports.getAllPengajuan = (req, res) => {
   db.query("SELECT * FROM tb_pinjam", (err, result) => {
@@ -6,6 +7,7 @@ exports.getAllPengajuan = (req, res) => {
     res.json(result);
   });
 };
+
 // Ambil pengajuan berdasarkan ID
 exports.getPengajuanById = (req, res) => {
   const id = req.params.id;
@@ -20,13 +22,16 @@ exports.getPengajuanById = (req, res) => {
     }
   );
 };
+
 // Tambah pengajuan
 exports.ajukanPinjaman = (req, res) => {
-  const { user_id, barang_id, jumlah } = req.body;
+  const user_id = req.user.user_id;
+  const { barang_id, jumlah, keperluan } = req.body;
 
-  if (!user_id || !barang_id || !jumlah) {
-    return res.status(400).json({ message: "Semua data wajib diisi" });
+  if (!barang_id || !jumlah) {
+    return res.status(400).json({ message: "Barang dan jumlah wajib diisi" });
   }
+
   // Cek stok barang
   db.query(
     "SELECT * FROM tb_barang WHERE brg_id = ?",
@@ -40,10 +45,11 @@ exports.ajukanPinjaman = (req, res) => {
       if (jumlah > stok) {
         return res.status(400).json({ message: "Stok barang tidak cukup" });
       }
-      // Simpan pengajuan ke tb_pinjam
+
+      // Simpan pengajuan ke tb_pinjam (created_at will be set automatically)
       db.query(
-        "INSERT INTO tb_pinjam (user_id, barang_id, jumlah, status) VALUES (?, ?, ?, 'Pending')",
-        [user_id, barang_id, jumlah],
+        "INSERT INTO tb_pinjam (user_id, barang_id, jumlah, keperluan, status) VALUES (?, ?, ?, ?, 'Pending')",
+        [user_id, barang_id, jumlah, keperluan || null],
         (err2, result2) => {
           if (err2) return res.status(500).json({ error: err2.message });
 
@@ -56,6 +62,7 @@ exports.ajukanPinjaman = (req, res) => {
     }
   );
 };
+
 // Update status pengajuan
 exports.updatePengajuan = (req, res) => {
   const id = req.params.id;
@@ -88,12 +95,10 @@ exports.updatePengajuan = (req, res) => {
         const barang_id = pengajuan.barang_id;
         const jumlah = pengajuan.jumlah;
 
-        // Kurangi stok
-
         db.query(
           "UPDATE tb_barang SET quantity = quantity - ? WHERE brg_id = ?",
           [jumlah, barang_id],
-          (err3, res3) => {
+          (err3) => {
             if (err3) {
               console.log("Gagal update stok:", err3);
               return res.status(500).json({ error: err3.message });
@@ -129,6 +134,7 @@ exports.updatePengajuan = (req, res) => {
     }
   );
 };
+
 // Hapus pengajuan
 exports.deletePengajuan = (req, res) => {
   const id = req.params.id;
@@ -136,4 +142,30 @@ exports.deletePengajuan = (req, res) => {
     if (err) return res.status(500).json({ error: err.message });
     res.json({ message: "Pengajuan berhasil dihapus" });
   });
+};
+
+// Get pengajuan by user with user info
+exports.getPengajuanByUser = (req, res) => {
+  const user_id = req.user.user_id;
+  
+  console.log('Getting peminjaman for user_id:', user_id);
+  
+  db.query(
+    `SELECT p.*, b.nama_barang, u.username
+     FROM tb_pinjam p 
+     JOIN tb_barang b ON p.barang_id = b.brg_id 
+     LEFT JOIN users u ON p.user_id = u.user_id
+     WHERE p.user_id = ?
+     ORDER BY p.created_at DESC`,
+    [user_id],
+    (err, result) => {
+      if (err) {
+        console.error('Database error:', err);
+        return res.status(500).json({ error: err.message });
+      }
+      
+      console.log('Query result:', result);
+      res.json(result);
+    }
+  );
 };

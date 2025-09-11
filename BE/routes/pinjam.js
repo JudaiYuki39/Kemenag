@@ -1,14 +1,13 @@
 const express = require("express");
 const router = express.Router();
 const peminjamanController = require("../controllers/pinjamController");
+const authMiddleware = require("../middleware/authMiddleware"); // ✅
 
-// endpoint: POST /api/peminjaman
-router.post("/", peminjamanController.ajukanPinjaman);
-
-// endpoint lainnya
-router.get("/", peminjamanController.getAllPengajuan);
-router.get("/:id", peminjamanController.getPengajuanById);
-router.put("/:id", peminjamanController.updatePengajuan);
-router.delete("/:id", peminjamanController.deletePengajuan);
+router.post("/", authMiddleware, peminjamanController.ajukanPinjaman);
+router.get("/", authMiddleware, peminjamanController.getAllPengajuan);
+router.get("/my", authMiddleware, peminjamanController.getPengajuanByUser);
+router.get("/:id", authMiddleware, peminjamanController.getPengajuanById);
+router.put("/:id", authMiddleware, peminjamanController.updatePengajuan);
+router.delete("/:id", authMiddleware, peminjamanController.deletePengajuan);
 
 module.exports = router;
