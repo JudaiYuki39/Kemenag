@@ -9,9 +9,19 @@ const API_CONFIG = {
   }
 };
 
+// Helper function to get JWT token from storage
+function getAuthToken() {
+  return localStorage.getItem('token') || 
+         localStorage.getItem('authToken') || 
+         sessionStorage.getItem('token') || 
+         sessionStorage.getItem('authToken');
+}
+
 // Helper function to make API calls
 async function apiCall(endpoint, options = {}) {
   const url = `${API_CONFIG.BASE_URL}${endpoint}`;
+  const token = getAuthToken();
+  
   const defaultOptions = {
     credentials: 'include',
     headers: {
@@ -19,15 +29,37 @@ async function apiCall(endpoint, options = {}) {
     }
   };
 
+  // Add Authorization header if token exists
+  if (token) {
+    defaultOptions.headers['Authorization'] = `Bearer ${token}`;
+  }
+
   // If FormData is being sent, remove Content-Type header
   if (options.body instanceof FormData) {
     delete defaultOptions.headers['Content-Type'];
+    // But keep the Authorization header for FormData requests
+    if (token) {
+      defaultOptions.headers['Authorization'] = `Bearer ${token}`;
+    }
   }
 
   const finalOptions = { ...defaultOptions, ...options };
   
+  console.log('Making API call to:', url);
+  console.log('With token:', !!token);
+  console.log('Headers:', finalOptions.headers);
+  
   try {
     const response = await fetch(url, finalOptions);
+    
+    // Handle 401 responses globally
+    if (response.status === 401) {
+      console.log('Authentication failed - redirecting to login');
+      alert('Sesi telah berakhir. Silakan login kembali.');
+      window.location.href = 'login.html';
+      return;
+    }
+    
     return response;
   } catch (error) {
     console.error('API call failed:', error);
@@ -43,6 +75,15 @@ function toggleSidebar() {
 
 // Auto include sidebar dan topbar modular
 window.addEventListener("DOMContentLoaded", () => {
+  // Debug: Check if token exists on page load
+  console.log('=== TOKEN DEBUG ON PAGE LOAD ===');
+  console.log('localStorage token:', localStorage.getItem('token'));
+  console.log('localStorage authToken:', localStorage.getItem('authToken'));
+  console.log('sessionStorage token:', sessionStorage.getItem('token'));
+  console.log('sessionStorage authToken:', sessionStorage.getItem('authToken'));
+  console.log('All localStorage keys:', Object.keys(localStorage));
+  console.log('================================');
+
   // Load sidebar
   fetch("components/sidebar.html")
   .then(res => res.text())
@@ -83,9 +124,9 @@ window.profileAPI = {
     try {
       const response = await apiCall(API_CONFIG.ENDPOINTS.PROFILE);
       
-      if (response.ok) {
+      if (response && response.ok) {
         return await response.json();
-      } else {
+      } else if (response) {
         const errorData = await response.json();
         throw new Error(errorData.error || 'Failed to get profile');
       }
@@ -103,9 +144,9 @@ window.profileAPI = {
         body: formData
       });
       
-      if (response.ok) {
+      if (response && response.ok) {
         return await response.json();
-      } else {
+      } else if (response) {
         const errorData = await response.json();
         throw new Error(errorData.error || 'Failed to update profile');
       }
@@ -119,7 +160,9 @@ window.profileAPI = {
   async testConnection() {
     try {
       const response = await apiCall(API_CONFIG.ENDPOINTS.TEST);
-      return await response.json();
+      if (response) {
+        return await response.json();
+      }
     } catch (error) {
       console.error('Connection test failed:', error);
       throw error;
@@ -130,7 +173,9 @@ window.profileAPI = {
   async testAuth() {
     try {
       const response = await apiCall(API_CONFIG.ENDPOINTS.TEST_AUTH);
-      return await response.json();
+      if (response) {
+        return await response.json();
+      }
     } catch (error) {
       console.error('Auth test failed:', error);
       throw error;

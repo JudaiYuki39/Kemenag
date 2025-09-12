@@ -128,7 +128,7 @@
     </div>
 
     <img src="assets/kemenag-kotamalang.png" alt="Logo" class="logo" />
-    <img src="assets/foto-karyawan.jpg" alt="Foto" class="profile-pic my-3" />
+    <img id="sidebarProfilePic" src="assets/foto-karyawan.jpg" alt="Foto" class="profile-pic my-3" />
     <ul class="nav flex-column">
       <li class="nav-item">
         <a class="nav-link d-flex align-items-center gap-2" href="profile-karyawan.html">
@@ -151,7 +151,7 @@
 
     </ul>
    <button class="btn btn-logout mt-3" onclick="handleLogout()">Keluar</button>
-  </div>
+</div>
 
   <!-- Main Content -->
   <div id="mainContent" class="main-content">
@@ -184,25 +184,201 @@
     main.classList.toggle("main-full");
   }
 
-  // Get current user info and update greeting
-  async function loadUserInfo() {
-    try {
-      const res = await fetch('http://127.0.0.1:5000/api/user/profile', {
-        credentials: 'include'
-      });
+  // Function to load sidebar profile picture
+async function loadSidebarProfilePic() {
+  try {
+    // Try multiple ways to get the token
+    const token = localStorage.getItem('token') || 
+                  localStorage.getItem('authToken') || 
+                  sessionStorage.getItem('token') || 
+                  sessionStorage.getItem('authToken');
+    
+    console.log('Loading sidebar profile pic, token found:', !!token); // Debug log
+    
+    const requestOptions = {
+      method: "GET",
+      credentials: "include",
+    };
+    
+    // Add Authorization header if token exists
+    if (token) {
+      requestOptions.headers = {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+    }
+
+    const response = await fetch('http://127.0.0.1:5000/api/user/profile', requestOptions);
+    
+    if (response.ok) {
+      const data = await response.json();
+      const user = data.user || data;
       
-      if (res.ok) {
-        const user = await res.json();
-        const userName = user.nama || user.username || 'Karyawan';
-        document.getElementById('greetingText').textContent = `Selamat Datang, ${userName}!`;
-      } else {
-        document.getElementById('greetingText').textContent = 'Selamat Datang, Karyawan!';
+      const profilePicElement = document.getElementById('sidebarProfilePic');
+      
+      if (profilePicElement) {
+        // Set profile picture if exists and not default
+        if (user.foto && user.foto !== "default.png") {
+          profilePicElement.src = `http://127.0.0.1:5000/uploads/${user.foto}`;
+          profilePicElement.alt = user.username || 'Profile Picture';
+        } else {
+          // Keep default image if no custom photo
+          profilePicElement.src = 'assets/foto-karyawan.jpg';
+          profilePicElement.alt = 'Default Profile Picture';
+        }
+        
+        console.log('Sidebar profile picture updated:', user.foto || 'default');
       }
-    } catch (error) {
-      console.error('Error loading user info:', error);
-      document.getElementById('greetingText').textContent = 'Selamat Datang, Karyawan!';
+      
+    } else {
+      console.log('Failed to load profile data for sidebar:', response.status);
+      // Keep default image on error
+    }
+  } catch (error) {
+    console.error('Error loading sidebar profile picture:', error);
+    // Keep default image on error
+  }
+}
+
+// Function to update both sidebar and main content user info
+async function loadAllUserInfo() {
+  try {
+    // Try multiple ways to get the token
+    const token = localStorage.getItem('token') || 
+                  localStorage.getItem('authToken') || 
+                  sessionStorage.getItem('token') || 
+                  sessionStorage.getItem('authToken');
+    
+    console.log('Loading all user info, token found:', !!token); // Debug log
+    
+    const requestOptions = {
+      method: "GET",
+      credentials: "include",
+    };
+    
+    // Add Authorization header if token exists
+    if (token) {
+      requestOptions.headers = {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+    }
+
+    const response = await fetch('http://127.0.0.1:5000/api/user/profile', requestOptions);
+    
+    if (response.ok) {
+      const data = await response.json();
+      const user = data.user || data;
+      
+      // Update greeting text
+      const greetingElement = document.getElementById('greetingText');
+      if (greetingElement) {
+        const userName = user.nama || user.username || 'Karyawan';
+        greetingElement.textContent = `Selamat Datang, ${userName}!`;
+      }
+      
+      // Update sidebar profile picture
+      const profilePicElement = document.getElementById('sidebarProfilePic');
+      if (profilePicElement) {
+        if (user.foto && user.foto !== "default.png") {
+          profilePicElement.src = `http://127.0.0.1:5000/uploads/${user.foto}`;
+          profilePicElement.alt = user.username || 'Profile Picture';
+        } else {
+          profilePicElement.src = 'assets/foto-karyawan.jpg';
+          profilePicElement.alt = 'Default Profile Picture';
+        }
+      }
+      
+    } else {
+      console.log('Failed to load user data:', response.status);
+      // Set default values
+      const greetingElement = document.getElementById('greetingText');
+      if (greetingElement) {
+        greetingElement.textContent = 'Selamat Datang, Karyawan!';
+      }
+    }
+  } catch (error) {
+    console.error('Error loading user info:', error);
+    // Set default values
+    const greetingElement = document.getElementById('greetingText');
+    if (greetingElement) {
+      greetingElement.textContent = 'Selamat Datang, Karyawan!';
     }
   }
+}
+
+// Load user info when page loads
+document.addEventListener('DOMContentLoaded', function() {
+  loadAllUserInfo();
+});
+
+  // Get current user info and update greeting
+  async function loadUserInfo() {
+  try {
+    // Try multiple ways to get the token
+    const token = localStorage.getItem('token') || 
+                  localStorage.getItem('authToken') || 
+                  sessionStorage.getItem('token') || 
+                  sessionStorage.getItem('authToken');
+    
+    console.log('Token found:', !!token); // Debug log
+    
+    const requestOptions = {
+      method: "GET",
+      credentials: "include", // This sends cookies automatically
+    };
+    
+    // Add Authorization header if token exists
+    if (token) {
+      requestOptions.headers = {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
+    }
+
+    console.log('Making request with options:', requestOptions); // Debug log
+
+    const response = await fetch('http://127.0.0.1:5000/api/user/profile', requestOptions);
+    
+    console.log('Response status:', response.status); // Debug log
+    console.log('Response data preview:', await response.clone().json()); // Debug log to see actual data
+
+    if (response.ok) {
+      const data = await response.json();
+      console.log('Full user data received:', data); // Debug log
+      
+      // Handle different possible data structures
+      const user = data.user || data; // Some APIs return { user: {...} }, others return user data directly
+      const userName = user.nama || user.username || 'Karyawan';
+      
+      console.log('Extracted userName:', userName); // Debug log
+      
+      const greetingElement = document.getElementById('greetingText');
+      if (greetingElement) {
+        greetingElement.textContent = `Selamat Datang, ${userName}!`;
+      }
+      
+    } else {
+      const errorData = await response.json().catch(() => ({}));
+      console.log('Error response:', errorData); // Debug log
+      
+      if (response.status === 401) {
+        console.log('Unauthorized - redirecting to login');
+        document.getElementById('greetingText').textContent = 'Selamat Datang, Karyawan!';
+        // Optionally redirect to login
+        // setTimeout(() => {
+        //   window.location.href = "login.html";
+        // }, 2000);
+      } else {
+        console.log('Other error:', response.status, errorData);
+        document.getElementById('greetingText').textContent = 'Selamat Datang, Karyawan!';
+      }
+    }
+  } catch (error) {
+    console.error('Network error loading user info:', error);
+    document.getElementById('greetingText').textContent = 'Selamat Datang, Karyawan!';
+  }
+}
 
   // Handle logout with cookie/token cleanup
   async function handleLogout() {

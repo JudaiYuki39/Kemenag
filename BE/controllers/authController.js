@@ -64,6 +64,7 @@ exports.register = async (req, res) => {
 };
 
 // ================= LOGIN =================
+// ================= LOGIN =================
 exports.login = (req, res) => {
   const { NIP, username, password } = req.body;
 
@@ -93,12 +94,11 @@ exports.login = (req, res) => {
       }
 
       // 🔑 Buat token JWT
-     const token = jwt.sign(
-  { user_id: user.user_id, level: user.level },
-  process.env.JWT_SECRET,
-  { expiresIn: "1d" }
-);
-
+      const token = jwt.sign(
+        { user_id: user.user_id, level: user.level },
+        process.env.JWT_SECRET,
+        { expiresIn: "1d" }
+      );
 
       // ✅ Set cookie (HttpOnly supaya tidak bisa diakses dari JS)
       res.cookie("token", token, {
@@ -108,8 +108,10 @@ exports.login = (req, res) => {
         maxAge: 24 * 60 * 60 * 1000, // 1 hari
       });
 
+      // ✅ FIXED: Return token in response body so frontend can store it
       return res.json({
         message: "Login berhasil",
+        token: token,  // 🔥 ADD THIS LINE
         user: {
           id: user.user_id,
           username: user.username,

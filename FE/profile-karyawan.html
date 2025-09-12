@@ -269,25 +269,35 @@
 
       // Load user profile data
      // Load user profile data - UPDATED VERSION
+// Replace the existing loadUserProfile function with this:
 async function loadUserProfile() {
   try {
-    // Get token from localStorage or sessionStorage
-    const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
+    // Try multiple ways to get the token
+    const token = localStorage.getItem('token') || 
+                  localStorage.getItem('authToken') || 
+                  sessionStorage.getItem('token') || 
+                  sessionStorage.getItem('authToken');
     
-    const headers = {
-      'Content-Type': 'application/json'
+    console.log('Token found:', !!token); // Debug log
+    
+    const requestOptions = {
+      method: "GET",
+      credentials: "include", // This sends cookies automatically
     };
     
     // Add Authorization header if token exists
     if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
+      requestOptions.headers = {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
+      };
     }
 
-    const response = await fetch(`${API_BASE_URL}/api/user/profile`, {
-      method: "GET",
-      credentials: "include", // This sends cookies
-      headers: headers
-    });
+    console.log('Making request with options:', requestOptions); // Debug log
+
+    const response = await fetch(`${API_BASE_URL}/api/user/profile`, requestOptions);
+    
+    console.log('Response status:', response.status); // Debug log
 
     if (response.ok) {
       const data = await response.json();
@@ -304,34 +314,32 @@ async function loadUserProfile() {
       }
 
       // Pre-fill modal form
-      document.getElementById("editUsername").value =
-        data.user.username || "";
-      document.getElementById("editNoTelpon").value =
-        data.user.no_telpon || "";
+      document.getElementById("editUsername").value = data.user.username || "";
+      document.getElementById("editNoTelpon").value = data.user.no_telpon || "";
+      
     } else {
       const errorData = await response.json();
+      console.log('Error response:', errorData); // Debug log
+      
       if (response.status === 401) {
-        showAlert("Sesi telah berakhir. Silakan login kembali.", "warning");
-        // Redirect to login page after 2 seconds
+        showAlert("Anda belum login. Mengarahkan ke halaman login...", "warning");
         setTimeout(() => {
-          window.location.href = "login.html";
+          window.location.href = "login.html"; // Adjust path as needed
         }, 2000);
       } else {
         showAlert("Gagal memuat data profil: " + (errorData.error || 'Unknown error'), "danger");
       }
     }
   } catch (error) {
-    console.error("Error:", error);
-    showAlert("Terjadi kesalahan saat memuat profil", "danger");
+    console.error("Network error:", error);
+    showAlert("Terjadi kesalahan jaringan saat memuat profil", "danger");
   }
 }
 
-// Update profile function - UPDATED VERSION
+// Update profile function - FIXED VERSION
 async function updateProfile() {
   try {
-    const token = localStorage.getItem('authToken') || sessionStorage.getItem('authToken');
     const formData = new FormData();
-
     const username = document.getElementById("editUsername").value.trim();
     const noTelpon = document.getElementById("editNoTelpon").value.trim();
 
@@ -339,21 +347,33 @@ async function updateProfile() {
     if (noTelpon) formData.append("no_telpon", noTelpon);
     if (uploadFoto.files[0]) formData.append("foto", uploadFoto.files[0]);
 
-    const headers = {};
-    if (token) {
-      headers['Authorization'] = `Bearer ${token}`;
+    // Get token from localStorage
+    const token = localStorage.getItem('token');
+    console.log('Update - Token found:', !!token); // Debug log
+
+    if (!token) {
+      showAlert("Token tidak ditemukan. Silakan login kembali.", "warning");
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 2000);
+      return;
     }
 
+    // Use fetch with Authorization header
     const response = await fetch(`${API_BASE_URL}/api/user/profile/update`, {
       method: "PUT",
       credentials: "include",
-      headers: headers,
+      headers: {
+        'Authorization': `Bearer ${token}`
+        // Don't set Content-Type for FormData, browser will set it automatically
+      },
       body: formData,
     });
 
-    const data = await response.json();
+    console.log('Update response status:', response.status); // Debug log
 
     if (response.ok) {
+      const data = await response.json();
       showAlert(data.message, "success");
 
       // Update display
@@ -377,6 +397,9 @@ async function updateProfile() {
       previewFoto.style.display = "none";
       uploadFoto.value = "";
     } else {
+      const data = await response.json();
+      console.log('Update error response:', data); // Debug log
+      
       if (response.status === 401) {
         showAlert("Sesi telah berakhir. Silakan login kembali.", "warning");
         setTimeout(() => {
@@ -392,59 +415,67 @@ async function updateProfile() {
   }
 }
 
-      // Update profile
-      async function updateProfile() {
-        const formData = new FormData();
+// Also update loadUserProfile function to use the token
+async function loadUserProfile() {
+  try {
+    const token = localStorage.getItem('token');
+    console.log('Load profile - Token found:', !!token); // Debug log
 
-        const username = document.getElementById("editUsername").value.trim();
-        const noTelpon = document.getElementById("editNoTelpon").value.trim();
+    if (!token) {
+      showAlert("Token tidak ditemukan. Silakan login kembali.", "warning");
+      setTimeout(() => {
+        window.location.href = "login.html";
+      }, 2000);
+      return;
+    }
 
-        if (username) formData.append("username", username);
-        if (noTelpon) formData.append("no_telpon", noTelpon);
-        if (uploadFoto.files[0]) formData.append("foto", uploadFoto.files[0]);
-
-        try {
-          const response = await fetch(
-            `${API_BASE_URL}/api/user/profile/update`,
-            {
-              method: "PUT",
-              credentials: "include",
-              body: formData,
-            }
-          );
-
-          const data = await response.json();
-
-          if (response.ok) {
-            showAlert(data.message, "success");
-
-            // Update display
-            if (username)
-              document.getElementById("displayUsername").textContent = username;
-            if (noTelpon)
-              document.getElementById("displayNoTelpon").textContent = noTelpon;
-
-            // Update foto jika ada
-            if (previewFoto.src && uploadFoto.files[0]) {
-              fotoProfil.src = previewFoto.src;
-            }
-
-            // Close modal
-            const modal = bootstrap.Modal.getInstance(
-              document.getElementById("editModal")
-            );
-            modal.hide();
-
-            // Reset preview
-            previewFoto.style.display = "none";
-            uploadFoto.value = "";
-          } else {
-            showAlert(data.error || "Gagal memperbarui profil", "danger");
-          }
-        } catch (error) {
-          showAlert("Terjadi kesalahan saat memperbarui profil", "danger");
-        }
+    const response = await fetch(`${API_BASE_URL}/api/user/profile`, {
+      method: "GET",
+      credentials: "include",
+      headers: {
+        'Authorization': `Bearer ${token}`,
+        'Content-Type': 'application/json'
       }
+    });
+
+    console.log('Load profile response status:', response.status); // Debug log
+
+    if (response.ok) {
+      const data = await response.json();
+      currentUser = data.user;
+
+      document.getElementById("displayUsername").textContent =
+        data.user.username || "-";
+      document.getElementById("displayNoTelpon").textContent =
+        data.user.no_telpon || "-";
+
+      // Set foto profil jika ada
+      if (data.user.foto && data.user.foto !== "default.png") {
+        fotoProfil.src = `${API_BASE_URL}/uploads/${data.user.foto}`;
+      }
+
+      // Pre-fill modal form
+      document.getElementById("editUsername").value = data.user.username || "";
+      document.getElementById("editNoTelpon").value = data.user.no_telpon || "";
+      
+    } else {
+      const errorData = await response.json();
+      console.log('Load profile error:', errorData); // Debug log
+      
+      if (response.status === 401) {
+        showAlert("Sesi telah berakhir. Silakan login kembali.", "warning");
+        setTimeout(() => {
+          window.location.href = "login.html";
+        }, 2000);
+      } else {
+        showAlert("Gagal memuat data profil: " + (errorData.error || 'Unknown error'), "danger");
+      }
+    }
+  } catch (error) {
+    console.error("Error:", error);
+    showAlert("Terjadi kesalahan saat memuat profil", "danger");
+  }
+}
 
       // Show alert messages
       function showAlert(message, type) {

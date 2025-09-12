@@ -45,21 +45,27 @@
     const errorMsg = document.getElementById("error-msg");
 
     try {
-      // 🚀 Request ke backend dengan cookie
-     const res = await fetch("http://127.0.0.1:5000/api/auth/login",  {
+      const res = await fetch("http://127.0.0.1:5000/api/auth/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ NIP: identifier, password }),
-        credentials: "include" // ⬅️ penting agar cookie tersimpan
+        credentials: "include" // This sends/receives cookies
       });
 
       const data = await res.json();
+      console.log("Login response:", data); // Debug log
 
       if (res.ok) {
-        // ✅ Simpan data user saja (token otomatis tersimpan di cookie httpOnly)
+        // ✅ FIXED: Store the JWT token from response
+        if (data.token) {
+          localStorage.setItem("token", data.token);
+          console.log("Token stored:", data.token); // Debug log
+        }
+
+        // ✅ Also store user data for convenience
         localStorage.setItem("user", JSON.stringify(data.user));
 
-        // ✅ Redirect sesuai level user
+        // ✅ Redirect based on user level
         if (data.user.level === 1) {
           window.location.href = "dashboard-admin.html";
         } else {
@@ -76,7 +82,6 @@
     }
   });
 </script>
-
 
 </body>
 

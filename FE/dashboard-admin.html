@@ -1,206 +1,395 @@
 <!DOCTYPE html>
 <html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Admin</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <style>
+      body {
+        font-family: "Segoe UI", sans-serif;
+        background-color: #f5f5f5;
+      }
 
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Dashboard Admin</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
-  <style>
-    body {
-      font-family: 'Segoe UI', sans-serif;
-      background-color: #f5f5f5;
-    }
-
-    /* Sidebar */
-    .sidebar {
-      width: 250px;
-      background-color: #E6F4EA;
-      height: 100vh;
-      padding: 1rem;
-      position: fixed;
-      top: 0;
-      left: 0;
-      z-index: 1030;
-      transition: transform 0.3s ease;
-      box-shadow: 6px 0 15px rgba(0, 0, 0, 0.3);
-    }
-
-    .sidebar .logo {
-      width: 60px;
-      margin: 0 auto 1rem;
-      display: block;
-    }
-
-    .sidebar .profile-pic {
-      width: 100px;
-      height: 100px;
-      border-radius: 50%;
-      object-fit: cover;
-      margin: 0 auto 1rem;
-      display: block;
-    }
-
-    .sidebar .nav-link {
-      color: #1f3d1b;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .btn-logout {
-      background-color: #1f3d1b;
-      color: white;
-      width: 100%;
-      border-radius: 8px;
-    }
-
-    /* Content */
-    .main-content {
-      margin-left: 250px;
-      padding: 2rem;
-      transition: margin-left 0.3s ease;
-    }
-
-    .main-full {
-      margin-left: 0 !important;
-    }
-
-    /* Hamburger */
-    .hamburger {
-      font-size: 24px;
-      cursor: pointer;
-      display: none;
-    }
-
-    /* Leaderboard */
-    .leaderboard {
-      background-color: white;
-      border-radius: 10px;
-      padding: 1rem;
-      margin-top: 1.5rem;
-    }
-
-    .leaderboard .item {
-      background-color: #f9f9f9;
-      padding: 0.8rem;
-      border-radius: 8px;
-      margin-bottom: 0.5rem;
-    }
-
-    .circle-img {
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background-color: #ccc;
-      display: inline-block;
-      margin-right: 10px;
-    }
-
-    /* Responsive */
-    @media (max-width: 991px) {
+      /* Sidebar */
       .sidebar {
-        transform: translateX(-100%);
+        width: 250px;
+        background-color: #e6f4ea;
+        height: 100vh;
+        padding: 1rem;
+        position: fixed;
+        top: 0;
+        left: 0;
+        z-index: 1030;
+        transition: transform 0.3s ease;
+        box-shadow: 6px 0 15px rgba(0, 0, 0, 0.3);
       }
 
-      .sidebar.show {
-        transform: translateX(0);
+      .sidebar .logo {
+        width: 60px;
+        margin: 0 auto 1rem;
+        display: block;
       }
 
+      .sidebar .profile-pic {
+        width: 100px;
+        height: 100px;
+        border-radius: 50%;
+        object-fit: cover;
+        margin: 0 auto 1rem;
+        display: block;
+      }
+
+      .sidebar .nav-link {
+        color: #1f3d1b;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+
+      .btn-logout {
+        background-color: #1f3d1b;
+        color: white;
+        width: 100%;
+        border-radius: 8px;
+      }
+
+      /* Content */
       .main-content {
+        margin-left: 250px;
+        padding: 2rem;
+        transition: margin-left 0.3s ease;
+      }
+
+      .main-full {
         margin-left: 0 !important;
       }
 
+      /* Hamburger */
       .hamburger {
-        display: block;
+        font-size: 24px;
+        cursor: pointer;
+        display: none;
       }
-    }
-  </style>
-</head>
 
-<body>
+      /* Leaderboard */
+      .leaderboard {
+        background-color: white;
+        border-radius: 10px;
+        padding: 1rem;
+        margin-top: 1.5rem;
+      }
 
-  <!-- Sidebar -->
-  <div id="sidebar" class="sidebar">
-    <div class="d-lg-none text-end mb-2">
-      <button onclick="toggleSidebar()" class="btn-close" aria-label="Close"></button>
-    </div>
-    <img src="assets/kemenag-kotamalang.png" alt="Logo" class="logo" />
-    <img src="assets/foto-admin.jpg" alt="Admin" class="profile-pic my-3" />
-    <ul class="nav flex-column">
-      <li class="nav-item">
-        <a class="nav-link d-flex align-items-center gap-2" href="profile-admin.html">
-          <img src="assets/user.svg" width="20" /> Profil <span class="ms-auto">›</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link d-flex align-items-center gap-2" href="tambah-admin.html">
-          <img src="assets/user-plus.svg" width="20" /> Tambahkan Admin <span class="ms-auto">›</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link d-flex align-items-center gap-2" href="riwayat-admin.html">
-          <img src="assets/history.svg" width="20" /> Riwayat <span class="ms-auto">›</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link d-flex align-items-center gap-2" href="persetujuan.html">
-          <img src="assets/book-plus.svg" width="20" /> Pengajuan ATK <span class="ms-auto">›</span>
-        </a>
-      </li>
-      <li class="nav-item">
-        <a class="nav-link d-flex align-items-center gap-2" href="inventaris.html">
-          <img src="assets/warehouse.svg" width="20" /> Inventaris <span class="ms-auto">›</span>
-        </a>
-      </li>
-      
-    </ul>
-    <a href="login.html" class="btn btn-logout mt-4" onclick="return confirm('Yakin ingin keluar?')">Keluar</a>
-  </div>
+      .leaderboard .item {
+        background-color: #f9f9f9;
+        padding: 0.8rem;
+        border-radius: 8px;
+        margin-bottom: 0.5rem;
+      }
 
-  <!-- Main Content -->
-  <div id="mainContent" class="main-content">
-    <!-- Hamburger icon -->
-    <div class="mb-3">
-      <span class="hamburger" onclick="toggleSidebar()">☰</span>
-    </div>
+      .circle-img {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        background-color: #ccc;
+        display: inline-block;
+        margin-right: 10px;
+      }
 
-    <!-- Greeting Card with Date + Photo -->
-    <div class="d-flex justify-content-between align-items-center bg-light p-3 rounded mb-4 shadow-sm">
-      <div>
-        <p class="mb-0 fw-bold" id="tanggalHariIni"></p>
-        <h5>Selamat Datang, Admin!</h5>
+      /* Responsive */
+      @media (max-width: 991px) {
+        .sidebar {
+          transform: translateX(-100%);
+        }
+
+        .sidebar.show {
+          transform: translateX(0);
+        }
+
+        .main-content {
+          margin-left: 0 !important;
+        }
+
+        .hamburger {
+          display: block;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Sidebar -->
+    <div id="sidebar" class="sidebar">
+      <div class="d-lg-none text-end mb-2">
+        <button
+          onclick="toggleSidebar()"
+          class="btn-close"
+          aria-label="Close"
+        ></button>
       </div>
-      <img src="assets/foto-admin.jpg" alt="Foto Admin" class="rounded-circle" style="width: 70px; height: 70px; object-fit: cover;" />
+      <img src="assets/kemenag-kotamalang.png" alt="Logo" class="logo" />
+      <img
+        id="sidebarProfilePic"
+        src="assets/foto-admin.jpg"
+        alt="Admin"
+        class="profile-pic my-3"
+      />
+      <ul class="nav flex-column">
+        <li class="nav-item">
+          <a
+            class="nav-link d-flex align-items-center gap-2"
+            href="profile-admin.html"
+          >
+            <img src="assets/user.svg" width="20" /> Profil
+            <span class="ms-auto">›</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link d-flex align-items-center gap-2"
+            href="tambah-admin.html"
+          >
+            <img src="assets/user-plus.svg" width="20" /> Tambahkan Admin
+            <span class="ms-auto">›</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link d-flex align-items-center gap-2"
+            href="riwayat-admin.html"
+          >
+            <img src="assets/history.svg" width="20" /> Riwayat
+            <span class="ms-auto">›</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link d-flex align-items-center gap-2"
+            href="persetujuan.html"
+          >
+            <img src="assets/book-plus.svg" width="20" /> Pengajuan ATK
+            <span class="ms-auto">›</span>
+          </a>
+        </li>
+        <li class="nav-item">
+          <a
+            class="nav-link d-flex align-items-center gap-2"
+            href="inventaris.html"
+          >
+            <img src="assets/warehouse.svg" width="20" /> Inventaris
+            <span class="ms-auto">›</span>
+          </a>
+        </li>
+      </ul>
+      <button class="btn btn-logout mt-4" onclick="handleLogout()">
+        Keluar
+      </button>
     </div>
 
-    <!-- Tambah Admin Button -->
-    <div class="d-grid mb-4">
-      <a href="laporan-admin.html" class="btn btn-success btn-lg">+ Buat Rekap Persetujuan</a>
+    <!-- Main Content -->
+    <div id="mainContent" class="main-content">
+      <!-- Hamburger icon -->
+      <div class="mb-3">
+        <span class="hamburger" onclick="toggleSidebar()">☰</span>
+      </div>
+
+      <!-- Greeting Card with Date + Photo -->
+      <div
+        class="d-flex justify-content-between align-items-center bg-light p-3 rounded mb-4 shadow-sm"
+      >
+        <div>
+          <p class="mb-0 fw-bold" id="tanggalHariIni"></p>
+          <h5 id="greetingText">Selamat Datang, Loading...</h5>
+        </div>
+        <img style="" />
+      </div>
+
+      <!-- Admin Action Buttons -->
+      <div class="d-grid mb-4">
+        <a href="laporan-admin.html" class="btn btn-success btn-lg"
+          >+ Buat Rekap Persetujuan</a
+        >
+      </div>
+
+      <div class="d-grid mb-4">
+        <a href="persetujuan.html" class="btn btn-success btn-lg"
+          >Setujui Pengajuan</a
+        >
+      </div>
     </div>
 
-    <div class="d-grid mb-4">
-      <a href="persetujuan.html" class="btn btn-success btn-lg">Setujui Pengajuan</a>
-    </div>
+    <script>
+      // Toggle sidebar
+      function toggleSidebar() {
+        const sidebar = document.getElementById("sidebar");
+        const main = document.getElementById("mainContent");
+        sidebar.classList.toggle("show");
+        main.classList.toggle("main-full");
+      }
 
-    
+      // Function to update both sidebar and main content user info
+      async function loadAllUserInfo() {
+        try {
+          // Try multiple ways to get the token
+          const token =
+            localStorage.getItem("token") ||
+            localStorage.getItem("authToken") ||
+            sessionStorage.getItem("token") ||
+            sessionStorage.getItem("authToken");
 
-  <script>
-    // Toggle sidebar
-    function toggleSidebar() {
-      const sidebar = document.getElementById("sidebar");
-      const main = document.getElementById("mainContent");
-      sidebar.classList.toggle("show");
-      main.classList.toggle("main-full");
-    }
+          console.log("Loading admin user info, token found:", !!token); // Debug log
 
-    // Tanggal otomatis
-    const today = new Date();
-    const options = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
-    document.getElementById("tanggalHariIni").textContent = today.toLocaleDateString('id-ID', options);
-  </script>
+          const requestOptions = {
+            method: "GET",
+            credentials: "include",
+          };
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+          // Add Authorization header if token exists
+          if (token) {
+            requestOptions.headers = {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            };
+          }
 
+          const response = await fetch(
+            "http://127.0.0.1:5000/api/user/profile",
+            requestOptions
+          );
+
+          if (response.ok) {
+            const data = await response.json();
+            const user = data.user || data;
+
+            // Update greeting text
+            const greetingElement = document.getElementById("greetingText");
+            if (greetingElement) {
+              const userName = user.nama || user.username || "Admin";
+              greetingElement.textContent = `Selamat Datang, ${userName}!`;
+            }
+
+            // Update sidebar profile picture
+            const sidebarProfilePic =
+              document.getElementById("sidebarProfilePic");
+            const mainProfilePic = document.getElementById("mainProfilePic");
+
+            if (user.foto && user.foto !== "default.png") {
+              const profilePicUrl = `http://127.0.0.1:5000/uploads/${user.foto}`;
+
+              if (sidebarProfilePic) {
+                sidebarProfilePic.src = profilePicUrl;
+                sidebarProfilePic.alt =
+                  user.username || "Admin Profile Picture";
+              }
+
+              if (mainProfilePic) {
+                mainProfilePic.src = profilePicUrl;
+                mainProfilePic.alt = user.username || "Admin Profile Picture";
+              }
+            } else {
+              // Keep default admin images
+              if (sidebarProfilePic) {
+                sidebarProfilePic.src = "assets/foto-admin.jpg";
+                sidebarProfilePic.alt = "Default Admin Profile Picture";
+              }
+
+              if (mainProfilePic) {
+                mainProfilePic.src = "assets/foto-admin.jpg";
+                mainProfilePic.alt = "Default Admin Profile Picture";
+              }
+            }
+
+            console.log("Admin profile updated:", user.foto || "default");
+          } else {
+            console.log("Failed to load admin profile data:", response.status);
+            // Set default values
+            const greetingElement = document.getElementById("greetingText");
+            if (greetingElement) {
+              greetingElement.textContent = "Selamat Datang, Admin!";
+            }
+
+            if (response.status === 401) {
+              console.log("Unauthorized - admin session expired");
+              // Optionally redirect to login after delay
+              setTimeout(() => {
+                // Uncomment if you want auto-redirect on auth failure
+                // window.location.href = "login.html";
+              }, 3000);
+            }
+          }
+        } catch (error) {
+          console.error("Error loading admin user info:", error);
+          // Set default values
+          const greetingElement = document.getElementById("greetingText");
+          if (greetingElement) {
+            greetingElement.textContent = "Selamat Datang, Admin!";
+          }
+        }
+      }
+
+      // Handle logout with cookie/token cleanup
+      async function handleLogout() {
+        if (!confirm("Yakin ingin keluar?")) {
+          return;
+        }
+
+        try {
+          // Call backend logout endpoint to clear server-side session
+          await fetch("http://127.0.0.1:5000/api/auth/logout", {
+            method: "POST",
+            credentials: "include",
+          });
+          console.log("Admin logout endpoint called successfully");
+        } catch (error) {
+          console.log(
+            "Admin logout endpoint not available, proceeding with client-side cleanup"
+          );
+        }
+
+        // Clear all cookies
+        document.cookie.split(";").forEach(function (c) {
+          document.cookie = c
+            .replace(/^ +/, "")
+            .replace(
+              /=.*/,
+              "=;expires=" + new Date().toUTCString() + ";path=/"
+            );
+        });
+
+        // Clear localStorage and sessionStorage
+        localStorage.clear();
+        sessionStorage.clear();
+
+        console.log("Admin session cleared, redirecting to login");
+
+        // Redirect to login page
+        window.location.href = "login.html";
+      }
+
+      // Initialize page
+      function initializePage() {
+        // Set tanggal otomatis
+        const today = new Date();
+        const options = {
+          weekday: "long",
+          day: "numeric",
+          month: "long",
+          year: "numeric",
+        };
+        document.getElementById("tanggalHariIni").textContent =
+          today.toLocaleDateString("id-ID", options);
+
+        // Load admin user info
+        loadAllUserInfo();
+      }
+
+      // Load user info when page loads
+      document.addEventListener("DOMContentLoaded", initializePage);
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
 </html>

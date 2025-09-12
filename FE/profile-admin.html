@@ -1,200 +1,523 @@
 <!DOCTYPE html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Profil - SIPEKAT</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"/>
-  <link rel="stylesheet" href="css/style.css" />
-  <style>
-    body {
-      margin: 0;
-      padding: 0;
-      background-color: #0F4C3A;
-      font-family: 'Segoe UI', sans-serif;
-      height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .logout-btn {
-      position: fixed;
-      top: 20px;
-      left: 20px;
-      background-color: white;
-      color: #0F4C3A;
-      border: none;
-      padding: 10px 20px;
-      border-radius: 20px;
-      font-weight: 600;
-      cursor: pointer;
-      z-index: 99;
-    }
-
-    .profile-container {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      width: 100%;
-      max-width: 1000px;
-      padding: 20px;
-    }
-
-    .profile-card {
-      background-color: white;
-      border-radius: 20px;
-      padding: 3rem;
-      max-width: 900px;
-      width: 100%;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      box-shadow: 0 0 30px rgba(0,0,0,0.1);
-    }
-
-    .profile-image {
-      width: 200px;
-      height: 250px;
-      object-fit: cover;
-      border-radius: 10px;
-      margin-right: 30px;
-    }
-
-    .profile-info {
-      flex: 1;
-    }
-
-    .label {
-      color: #888;
-      min-width: 120px;
-      display: inline-block;
-    }
-
-    .value {
-      font-weight: 600;
-      color: #0F4C3A;
-    }
-
-    .btn-green {
-      background-color: #0F4C3A;
-      color: white;
-      border: none;
-      padding: 8px 20px;
-      border-radius: 20px;
-      margin-right: 10px;
-      margin-top: 10px;
-      cursor: pointer;
-    }
-
-    .btn-green:hover {
-      background-color: #14694c;
-    }
-
-    @media (max-width: 768px) {
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Profil Admin - SIPEKAT</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/style.css" />
+    <style>
       body {
-        flex-direction: column;
-        height: auto;
-        padding-top: 80px;
-      }
-
-      .profile-card {
-        flex-direction: column;
-        text-align: center;
-        padding: 2rem;
-      }
-
-      .profile-image {
-        margin-right: 0;
-        margin-bottom: 20px;
+        margin: 0;
+        padding: 0;
+        background-color: #0f4c3a;
+        font-family: "Segoe UI", sans-serif;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
       }
 
       .logout-btn {
-        padding: 8px 16px;
+        position: fixed;
+        top: 20px;
+        left: 20px;
+        background-color: white;
+        color: #0f4c3a;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 20px;
+        font-weight: 600;
+        cursor: pointer;
+        z-index: 99;
       }
-    }
-  </style>
-</head>
-<body>
 
-  <button class="logout-btn" onclick="window.location.href='dashboard-admin.html'">Keluar</button>
+      .profile-container {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: 1000px;
+        padding: 20px;
+      }
 
-  <div class="profile-container">
-    <div class="profile-card">
-      <img src="assets/foto-admin.jpg" alt="Foto Admin" id="fotoProfil" class="profile-image" />
-      <div class="profile-info">
-        <div class="card shadow-sm p-3 mt-3">
-  <div class="card-body">
-    <h5 class="card-title mb-3">Data Pribadi</h5>
-    <div class="row mb-2">
-      <div class="col-4 text-muted">Nama</div>
-      <div class="col-8 fw-semibold">Admin Ganteng</div>
-    </div>
-    <div class="row mb-2">
-      <div class="col-4 text-muted">Posisi</div>
-      <div class="col-8 fw-semibold">Admin</div>
-    </div>
-    <div class="row mb-2">
-      <div class="col-4 text-muted">No Telpon</div>
-      <div class="col-8 fw-semibold">+62-098-098-098</div>
-    </div>
-  </div>
-</div>
+      .profile-card {
+        background-color: white;
+        border-radius: 20px;
+        padding: 3rem;
+        max-width: 900px;
+        width: 100%;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        box-shadow: 0 0 30px rgba(0, 0, 0, 0.1);
+      }
 
-          <button class="btn-green" data-bs-toggle="modal" data-bs-target="#gantiModal">Ganti Profil</button>
-          <button class="btn-green" onclick="window.location.href='riwayat-admin.html'">Lihat Riwayat</button>
+      .profile-image {
+        width: 200px;
+        height: 250px;
+        object-fit: cover;
+        border-radius: 10px;
+        margin-right: 30px;
+      }
+
+      .profile-info {
+        flex: 1;
+      }
+
+      .label {
+        color: #888;
+        min-width: 120px;
+        display: inline-block;
+      }
+
+      .value {
+        font-weight: 600;
+        color: #0f4c3a;
+      }
+
+      .btn-green {
+        background-color: #0f4c3a;
+        color: white;
+        border: none;
+        padding: 8px 20px;
+        border-radius: 20px;
+        margin-right: 10px;
+        margin-top: 10px;
+        cursor: pointer;
+      }
+
+      .btn-green:hover {
+        background-color: #14694c;
+      }
+
+      .alert {
+        margin-top: 10px;
+      }
+
+      @media (max-width: 768px) {
+        body {
+          flex-direction: column;
+          height: auto;
+          padding-top: 80px;
+        }
+
+        .profile-card {
+          flex-direction: column;
+          text-align: center;
+          padding: 2rem;
+        }
+
+        .profile-image {
+          margin-right: 0;
+          margin-bottom: 20px;
+        }
+
+        .logout-btn {
+          padding: 8px 16px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <button class="logout-btn" onclick="handleLogout()">Keluar</button>
+
+    <div class="profile-container">
+      <div class="profile-card">
+        <img
+          src="assets/foto-admin.jpg"
+          alt="Foto Admin"
+          id="fotoProfil"
+          class="profile-image"
+        />
+        <div class="profile-info">
+          <div class="card shadow-sm p-3 mt-3">
+            <div class="card-body">
+              <h5 class="card-title mb-3">Data Pribadi</h5>
+              <div class="row mb-2">
+                <div class="col-4 text-muted">Nama</div>
+                <div class="col-8 fw-semibold" id="displayUsername">
+                  Loading...
+                </div>
+              </div>
+              <div class="row mb-2">
+                <div class="col-4 text-muted">No Telpon</div>
+                <div class="col-8 fw-semibold" id="displayNoTelpon">
+                  Loading...
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="alertContainer"></div>
+
+          <button
+            class="btn-green"
+            data-bs-toggle="modal"
+            data-bs-target="#editModal"
+          >
+            Edit Profile
+          </button>
+          <button
+            class="btn-green"
+            onclick="window.location.href='riwayat-admin.html'"
+          >
+            Lihat Riwayat
+          </button>
         </div>
       </div>
     </div>
-  </div>
 
-  <!-- Modal Ganti Profil -->
-  <div class="modal fade" id="gantiModal" tabindex="-1">
-    <div class="modal-dialog modal-dialog-centered">
-      <div class="modal-content">
-        <div class="modal-header">
-          <h5 class="modal-title">Ganti Foto Profil</h5>
-          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-        </div>
-        <div class="modal-body text-center">
-          <input type="file" id="uploadFoto" accept="image/*" class="form-control mb-3">
-          <img id="previewFoto" src="" alt="Preview" class="img-fluid rounded" style="display:none; max-height:200px;">
-        </div>
-        <div class="modal-footer">
-          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Batal</button>
-          <button type="button" class="btn btn-success" onclick="gantiFoto()">Setuju</button>
+    <!-- Modal Edit Profile -->
+    <div class="modal fade" id="editModal" tabindex="-1">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Edit Profile Admin</h5>
+            <button
+              type="button"
+              class="btn-close"
+              data-bs-dismiss="modal"
+            ></button>
+          </div>
+          <div class="modal-body">
+            <!-- Form untuk edit username dan no telpon -->
+            <div class="mb-3">
+              <label for="editUsername" class="form-label">Username</label>
+              <input
+                type="text"
+                class="form-control"
+                id="editUsername"
+                placeholder="Masukkan username baru"
+              />
+            </div>
+            <div class="mb-3">
+              <label for="editNoTelpon" class="form-label">No Telpon</label>
+              <input
+                type="text"
+                class="form-control"
+                id="editNoTelpon"
+                placeholder="Masukkan nomor telepon"
+              />
+            </div>
+
+            <!-- Form untuk upload foto -->
+            <div class="mb-3">
+              <label for="uploadFoto" class="form-label"
+                >Ganti Foto Profil</label
+              >
+              <input
+                type="file"
+                id="uploadFoto"
+                accept="image/*"
+                class="form-control"
+              />
+            </div>
+
+            <div class="text-center">
+              <img
+                id="previewFoto"
+                src=""
+                alt="Preview"
+                class="img-fluid rounded"
+                style="display: none; max-height: 200px"
+              />
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button
+              type="button"
+              class="btn btn-secondary"
+              data-bs-dismiss="modal"
+            >
+              Batal
+            </button>
+            <button
+              type="button"
+              class="btn btn-success"
+              onclick="updateProfile()"
+            >
+              Simpan Perubahan
+            </button>
+          </div>
         </div>
       </div>
     </div>
-  </div>
 
-  <script>
-    const uploadFoto = document.getElementById("uploadFoto");
-    const previewFoto = document.getElementById("previewFoto");
-    const fotoProfil = document.getElementById("fotoProfil");
+    <script>
+      const API_BASE_URL = "http://127.0.0.1:5000";
 
-    // Preview sebelum Setuju
-    uploadFoto.addEventListener("change", () => {
-      if (uploadFoto.files && uploadFoto.files[0]) {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          previewFoto.src = e.target.result;
-          previewFoto.style.display = "block";
-        };
-        reader.readAsDataURL(uploadFoto.files[0]);
+      const uploadFoto = document.getElementById("uploadFoto");
+      const previewFoto = document.getElementById("previewFoto");
+      const fotoProfil = document.getElementById("fotoProfil");
+
+      let currentUser = null;
+
+      // Load user data saat halaman dimuat
+      document.addEventListener("DOMContentLoaded", function () {
+        loadUserProfile();
+      });
+
+      // Preview foto sebelum upload
+      uploadFoto.addEventListener("change", () => {
+        if (uploadFoto.files && uploadFoto.files[0]) {
+          const reader = new FileReader();
+          reader.onload = (e) => {
+            previewFoto.src = e.target.result;
+            previewFoto.style.display = "block";
+          };
+          reader.readAsDataURL(uploadFoto.files[0]);
+        }
+      });
+
+      // Load admin profile data
+      async function loadUserProfile() {
+        try {
+          // Try multiple ways to get the token
+          const token =
+            localStorage.getItem("token") ||
+            localStorage.getItem("authToken") ||
+            sessionStorage.getItem("token") ||
+            sessionStorage.getItem("authToken");
+
+          console.log("Loading admin profile - Token found:", !!token); // Debug log
+
+          const requestOptions = {
+            method: "GET",
+            credentials: "include",
+          };
+
+          // Add Authorization header if token exists
+          if (token) {
+            requestOptions.headers = {
+              Authorization: `Bearer ${token}`,
+              "Content-Type": "application/json",
+            };
+          }
+
+          console.log(
+            "Making admin profile request with options:",
+            requestOptions
+          ); // Debug log
+
+          const response = await fetch(
+            `${API_BASE_URL}/api/user/profile`,
+            requestOptions
+          );
+
+          console.log("Admin profile response status:", response.status); // Debug log
+
+          if (response.ok) {
+            const data = await response.json();
+            currentUser = data.user || data;
+
+            document.getElementById("displayUsername").textContent =
+              currentUser.username || currentUser.nama || "-";
+            document.getElementById("displayNoTelpon").textContent =
+              currentUser.no_telpon || "-";
+
+            // Set foto profil jika ada
+            if (currentUser.foto && currentUser.foto !== "default.png") {
+              fotoProfil.src = `${API_BASE_URL}/uploads/${currentUser.foto}`;
+            }
+
+            // Pre-fill modal form
+            document.getElementById("editUsername").value =
+              currentUser.username || currentUser.nama || "";
+            document.getElementById("editNoTelpon").value =
+              currentUser.no_telpon || "";
+          } else {
+            const errorData = await response.json().catch(() => ({}));
+            console.log("Admin profile error response:", errorData); // Debug log
+
+            if (response.status === 401) {
+              showAlert(
+                "Sesi admin telah berakhir. Mengarahkan ke halaman login...",
+                "warning"
+              );
+              setTimeout(() => {
+                window.location.href = "login.html";
+              }, 2000);
+            } else {
+              showAlert(
+                "Gagal memuat data profil admin: " +
+                  (errorData.error || "Unknown error"),
+                "danger"
+              );
+            }
+          }
+        } catch (error) {
+          console.error("Admin profile network error:", error);
+          showAlert(
+            "Terjadi kesalahan jaringan saat memuat profil admin",
+            "danger"
+          );
+        }
       }
-    });
 
-    // Setuju → ganti foto
-    function gantiFoto() {
-      if (uploadFoto.files && uploadFoto.files[0]) {
-        fotoProfil.src = previewFoto.src;
+      // Update admin profile function
+      async function updateProfile() {
+        try {
+          const formData = new FormData();
+          const username = document.getElementById("editUsername").value.trim();
+          const noTelpon = document.getElementById("editNoTelpon").value.trim();
+
+          if (username) formData.append("username", username);
+          if (noTelpon) formData.append("no_telpon", noTelpon);
+          if (uploadFoto.files[0]) formData.append("foto", uploadFoto.files[0]);
+
+          // Get token from localStorage
+          const token =
+            localStorage.getItem("token") ||
+            localStorage.getItem("authToken") ||
+            sessionStorage.getItem("token") ||
+            sessionStorage.getItem("authToken");
+          console.log("Admin update - Token found:", !!token); // Debug log
+
+          if (!token) {
+            showAlert(
+              "Token admin tidak ditemukan. Silakan login kembali.",
+              "warning"
+            );
+            setTimeout(() => {
+              window.location.href = "login.html";
+            }, 2000);
+            return;
+          }
+
+          // Use fetch with Authorization header
+          const response = await fetch(
+            `${API_BASE_URL}/api/user/profile/update`,
+            {
+              method: "PUT",
+              credentials: "include",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                // Don't set Content-Type for FormData, browser will set it automatically
+              },
+              body: formData,
+            }
+          );
+
+          console.log("Admin update response status:", response.status); // Debug log
+
+          if (response.ok) {
+            const data = await response.json();
+            showAlert(
+              data.message || "Profil admin berhasil diperbarui",
+              "success"
+            );
+
+            // Update display
+            if (username)
+              document.getElementById("displayUsername").textContent = username;
+            if (noTelpon)
+              document.getElementById("displayNoTelpon").textContent = noTelpon;
+
+            // Update foto jika ada
+            if (previewFoto.src && uploadFoto.files[0]) {
+              fotoProfil.src = previewFoto.src;
+            }
+
+            // Close modal
+            const modal = bootstrap.Modal.getInstance(
+              document.getElementById("editModal")
+            );
+            modal.hide();
+
+            // Reset preview
+            previewFoto.style.display = "none";
+            uploadFoto.value = "";
+          } else {
+            const data = await response.json().catch(() => ({}));
+            console.log("Admin update error response:", data); // Debug log
+
+            if (response.status === 401) {
+              showAlert(
+                "Sesi admin telah berakhir. Silakan login kembali.",
+                "warning"
+              );
+              setTimeout(() => {
+                window.location.href = "login.html";
+              }, 2000);
+            } else {
+              showAlert(
+                data.error || "Gagal memperbarui profil admin",
+                "danger"
+              );
+            }
+          }
+        } catch (error) {
+          console.error("Admin update error:", error);
+          showAlert(
+            "Terjadi kesalahan saat memperbarui profil admin",
+            "danger"
+          );
+        }
       }
-      const modal = bootstrap.Modal.getInstance(document.getElementById('gantiModal'));
-      modal.hide();
-    }
-  </script>
 
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-</body>
+      // Show alert messages
+      function showAlert(message, type) {
+        const alertContainer = document.getElementById("alertContainer");
+        alertContainer.innerHTML = `
+        <div class="alert alert-${type} alert-dismissible fade show" role="alert">
+          ${message}
+          <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+      `;
+
+        // Auto hide after 5 seconds
+        setTimeout(() => {
+          const alert = alertContainer.querySelector(".alert");
+          if (alert) {
+            alert.remove();
+          }
+        }, 5000);
+      }
+
+      // Handle admin logout with cookie/token cleanup
+      async function handleLogout() {
+        if (!confirm("Yakin ingin keluar?")) {
+          return;
+        }
+
+        try {
+          // Call backend logout endpoint to clear server-side session
+          await fetch(`${API_BASE_URL}/api/auth/logout`, {
+            method: "POST",
+            credentials: "include",
+          });
+          console.log("Admin logout endpoint called successfully");
+        } catch (error) {
+          console.log(
+            "Admin logout endpoint not available, proceeding with client-side cleanup"
+          );
+        }
+
+        // Clear all cookies
+        document.cookie.split(";").forEach(function (c) {
+          document.cookie = c
+            .replace(/^ +/, "")
+            .replace(
+              /=.*/,
+              "=;expires=" + new Date().toUTCString() + ";path=/"
+            );
+        });
+
+        // Clear localStorage and sessionStorage
+        localStorage.clear();
+        sessionStorage.clear();
+
+        console.log("Admin profile session cleared, redirecting to login");
+
+        // Redirect to login page
+        window.location.href = "login.html";
+      }
+    </script>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  </body>
 </html>
